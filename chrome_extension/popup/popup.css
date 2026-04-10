@@ -1,0 +1,149 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 320px;
+  font-family: 'Segoe UI', 'Google Sans', Arial, sans-serif;
+  font-size: 13px;
+  background: #f9f9f9;
+  color: #222;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  background: #1a73e8;
+  color: #fff;
+}
+header .logo { font-size: 20px; }
+header h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.2px; }
+
+/* States */
+.state { padding: 16px; }
+.hidden { display: none !important; }
+
+.hint {
+  color: #555;
+  line-height: 1.6;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+.hint code {
+  display: block;
+  background: #eee;
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #333;
+}
+
+/* Badge */
+.badge {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.badge-legit  { background: #d4edda; color: #155724; }
+.badge-phish  { background: #f8d7da; color: #721c24; }
+.badge-ai     { background: #fff3cd; color: #6d4c00; }
+.badge-error  { background: #e2e3e5; color: #383d41; }
+
+/* Confidence */
+.confidence-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+#confidence-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a73e8;
+}
+.conf-label { font-size: 12px; color: #666; }
+
+/* Probability bars */
+.bar-section { margin-bottom: 14px; }
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.bar-label {
+  width: 82px;
+  font-size: 11px;
+  color: #555;
+  text-align: right;
+  flex-shrink: 0;
+}
+.bar-wrap {
+  flex: 1;
+  background: #e8e8e8;
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+}
+.bar {
+  height: 100%;
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+.bar-legit { background: #28a745; }
+.bar-phish { background: #dc3545; }
+.bar-ai    { background: #fd7e14; }
+
+.bar-pct {
+  width: 36px;
+  font-size: 11px;
+  color: #333;
+  text-align: right;
+}
+
+/* Reasons */
+.reasons-section h2 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+  margin-bottom: 6px;
+}
+#reasons-list {
+  padding-left: 16px;
+  line-height: 1.7;
+  font-size: 12px;
+  color: #333;
+}
+
+/* Footer */
+footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-top: 1px solid #e0e0e0;
+  background: #fff;
+  font-size: 11px;
+  color: #666;
+}
+.api-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.api-dot.online  { background: #28a745; }
+.api-dot.offline { background: #dc3545; }

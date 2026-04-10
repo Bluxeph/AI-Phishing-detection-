@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Detector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <header>
+    <span class="logo">🛡️</span>
+    <h1>Phishing Detector</h1>
+  </header>
+
+  <!-- State: no email open -->
+  <div id="state-idle" class="state hidden">
+    <p class="hint">Open an email in Gmail or Outlook to see analysis results.</p>
+  </div>
+
+  <!-- State: API offline -->
+  <div id="state-error" class="state hidden">
+    <div class="badge badge-error">⚠ API Offline</div>
+    <p class="hint">
+      The local API is not running.<br>
+      Start it with:<br>
+      <code>python api/app.py</code>
+    </p>
+  </div>
+
+  <!-- State: result -->
+  <div id="state-result" class="state hidden">
+
+    <div id="result-badge" class="badge">–</div>
+
+    <div class="confidence-row">
+      <span id="confidence-value">–</span>
+      <span class="conf-label">confidence</span>
+    </div>
+
+    <div class="bar-section">
+      <div class="bar-row">
+        <span class="bar-label">Legitimate</span>
+        <div class="bar-wrap"><div class="bar bar-legit" id="bar-0"></div></div>
+        <span class="bar-pct" id="pct-0">–</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Phishing</span>
+        <div class="bar-wrap"><div class="bar bar-phish" id="bar-1"></div></div>
+        <span class="bar-pct" id="pct-1">–</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">AI Phishing</span>
+        <div class="bar-wrap"><div class="bar bar-ai" id="bar-2"></div></div>
+        <span class="bar-pct" id="pct-2">–</span>
+      </div>
+    </div>
+
+    <div class="reasons-section">
+      <h2>Signals Detected</h2>
+      <ul id="reasons-list"></ul>
+    </div>
+
+  </div>
+
+  <footer>
+    <span id="api-status" class="api-dot offline" title="API status"></span>
+    <span id="api-label">Checking API…</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
