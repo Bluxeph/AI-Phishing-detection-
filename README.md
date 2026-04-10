@@ -1,6 +1,6 @@
 # AI Phishing Email Detector
 
-A machine learning pipeline and Chrome extension for detecting phishing emails — including AI-generated ones. Built as a university dissertation project.
+A machine learning pipeline and Chrome extension for detecting phishing emails — including AI-generated ones. Built as a university dissertation project. Project ongoing and mostly here as I will need to access it from a different computer. If you somehow find this and have more AI generated phishing emails please reach out. 
 
 > **Status: Work in progress.** The codebase is messy, the model needs work, and things will break. It will be cleaned up eventually.
 
